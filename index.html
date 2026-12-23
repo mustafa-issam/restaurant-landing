@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشويات الصاحب | Concept Restaurant Landing Page</title>
+  <meta name="description" content="صفحة هبوط تجريبية لمطعم مشويات مصري: منيو، طلب على واتساب، مواعيد وخريطة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            ember: { 50: '#fff7ed', 100: '#ffedd5', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 900: '#7c2d12' },
+            coal: { 800: '#292524', 900: '#1c1917' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    .img-fallback { background: linear-gradient(135deg, #fb923c, #7c2d12); }
+    .tab-btn.active { background: #ea580c; color: #fff; }
+  </style>
+</head>
+<body class="bg-ember-50 text-coal-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="text-2xl font-black text-ember-700">🔥 مشويات الصاحب</a>
+      <nav class="hidden md:flex gap-6 font-semibold text-coal-800">
+        <a href="#best" class="hover:text-ember-600">الأكثر طلبًا</a>
+        <a href="#menu" class="hover:text-ember-600">المنيو</a>
+        <a href="#why" class="hover:text-ember-600">ليه إحنا</a>
+        <a href="#hours" class="hover:text-ember-600">المواعيد</a>
+      </nav>
+      <a data-wa href="#" class="bg-ember-600 hover:bg-ember-700 text-white font-bold px-5 py-2 rounded-full transition">اطلب الآن</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative min-h-[85vh] flex items-center img-fallback">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=70"
+         alt="مشويات على الفحم" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+    <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/60 to-black/30"></div>
+    <div class="relative max-w-6xl mx-auto px-4 py-20 text-white">
+      <span class="inline-block bg-ember-600/90 px-4 py-1 rounded-full text-sm font-bold mb-5">على الفحم من 1998 • توصيل لحد البيت</span>
+      <h1 class="text-4xl md:text-6xl font-black leading-tight mb-5">طعم المشويات<br />اللي بتفكرك بالبيت</h1>
+      <p class="text-lg md:text-xl text-white/90 max-w-xl mb-8">كفتة وطرب وفراخ مشوية على الفحم، بتتعمل طازة قدامك كل يوم. اطلب في دقيقة على واتساب.</p>
+      <div class="flex flex-wrap gap-3">
+        <a data-wa href="#" class="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3 rounded-full text-lg transition shadow-lg">اطلب على واتساب</a>
+        <a href="#menu" class="bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold px-7 py-3 rounded-full text-lg transition">شوف المنيو</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best sellers -->
+  <section id="best" class="max-w-6xl mx-auto px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-3 reveal">الأكثر طلبًا</h2>
+    <p class="text-center text-coal-800/70 mb-12 reveal">الأصناف اللي زبايننا بيرجعوا عشانها</p>
+    <div id="bestGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Full menu with tabs -->
+  <section id="menu" class="bg-white py-20">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-10 reveal">المنيو</h2>
+      <div class="flex justify-center gap-2 mb-8 flex-wrap reveal">
+        <button class="tab-btn active px-6 py-2 rounded-full font-bold bg-ember-100 text-ember-900 transition" data-tab="grills">مشويات</button>
+        <button class="tab-btn px-6 py-2 rounded-full font-bold bg-ember-100 text-ember-900 transition" data-tab="sandwiches">ساندوتشات</button>
+        <button class="tab-btn px-6 py-2 rounded-full font-bold bg-ember-100 text-ember-900 transition" data-tab="drinks">مشروبات</button>
+      </div>
+      <ul id="menuList" class="divide-y divide-ember-100"></ul>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section id="why" class="max-w-6xl mx-auto px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-12 reveal">ليه مشويات الصاحب؟</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div class="bg-white rounded-3xl p-7 shadow-sm reveal"><div class="text-5xl mb-4">🔥</div><h3 class="font-extrabold text-xl mb-2">فحم طبيعي</h3><p class="text-coal-800/70">كل حاجة بتتشوي على الفحم مش على الغاز.</p></div>
+      <div class="bg-white rounded-3xl p-7 shadow-sm reveal"><div class="text-5xl mb-4">🥩</div><h3 class="font-extrabold text-xl mb-2">لحمة طازة يوميًا</h3><p class="text-coal-800/70">من الجزار للمطبخ في نفس اليوم.</p></div>
+      <div class="bg-white rounded-3xl p-7 shadow-sm reveal"><div class="text-5xl mb-4">🛵</div><h3 class="font-extrabold text-xl mb-2">توصيل سريع</h3><p class="text-coal-800/70">الطلب يوصلك سخن في أقل من 45 دقيقة.</p></div>
+      <div class="bg-white rounded-3xl p-7 shadow-sm reveal"><div class="text-5xl mb-4">💰</div><h3 class="font-extrabold text-xl mb-2">أسعار عائلية</h3><p class="text-coal-800/70">وجبات تكفي العيلة كلها بسعر معقول.</p></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="bg-coal-900 text-white py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-black text-center mb-3 reveal">آراء الزباين</h2>
+      <p class="text-center text-white/50 text-sm mb-12 reveal">(آراء تجريبية لأغراض العرض)</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-coal-800 rounded-3xl p-7 reveal"><div class="text-ember-400 mb-3">★★★★★</div><p class="mb-5 text-white/90">"أحسن كفتة أكلتها في القاهرة، والتوصيل كان سريع جدًا."</p><p class="font-bold">أحمد م.</p></div>
+        <div class="bg-coal-800 rounded-3xl p-7 reveal"><div class="text-ember-400 mb-3">★★★★★</div><p class="mb-5 text-white/90">"الفراخ المشوية متتبلة حلو والكمية كبيرة، هطلب تاني أكيد."</p><p class="font-bold">سارة ع.</p></div>
+        <div class="bg-coal-800 rounded-3xl p-7 reveal"><div class="text-ember-400 mb-3">★★★★☆</div><p class="mb-5 text-white/90">"الطلب على واتساب سهل، والأكل وصل سخن."</p><p class="font-bold">محمود ك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours + Map -->
+  <section id="hours" class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-8 items-stretch">
+    <div class="bg-white rounded-3xl p-8 shadow-sm reveal">
+      <h2 class="text-3xl font-black mb-6">المواعيد والعنوان</h2>
+      <ul class="space-y-3 text-lg">
+        <li class="flex justify-between border-b border-ember-100 pb-3"><span>السبت – الخميس</span><span class="font-bold">12 ظهرًا – 1 صباحًا</span></li>
+        <li class="flex justify-between border-b border-ember-100 pb-3"><span>الجمعة</span><span class="font-bold">2 ظهرًا – 2 صباحًا</span></li>
+        <li class="pt-2">📍 شارع التحرير، الدقي، الجيزة (عنوان تجريبي)</li>
+      </ul>
+      <a data-wa href="#" class="mt-8 inline-block bg-ember-600 hover:bg-ember-700 text-white font-bold px-7 py-3 rounded-full transition">احجز أو اطلب دلوقتي</a>
+    </div>
+    <div class="rounded-3xl overflow-hidden shadow-sm min-h-[320px] reveal">
+      <iframe title="خريطة المطعم" class="w-full h-full min-h-[320px] border-0" loading="lazy"
+        src="https://www.google.com/maps?q=Dokki,Giza,Egypt&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-coal-900 text-white/70 py-10 text-center">
+    <p class="text-white font-black text-xl mb-2">🔥 مشويات الصاحب</p>
+    <p class="mb-4">© <span id="year"></span> جميع الحقوق محفوظة</p>
+    <p class="text-sm text-white/40">Concept project for portfolio • Designed &amp; built by Mustafa Issam</p>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a data-wa href="#" aria-label="اطلب على واتساب"
+     class="fixed bottom-5 left-5 z-50 w-16 h-16 bg-green-500 hover:bg-green-600 rounded-full shadow-xl flex items-center justify-center transition hover:scale-110">
+    <svg viewBox="0 0 32 32" class="w-9 h-9 fill-white"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.1 10 10 5.3 16 5.3S26.9 10 26.9 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script>
+    // ====== Edit these two values for a real client ======
+    const WHATSAPP_NUMBER = '201000000000'; // country code + number, no "+" or spaces
+    const WA_MESSAGE = 'مرحبًا، عايز أطلب من مشويات الصاحب:\n- الصنف:\n- الكمية:\n- العنوان:';
+    // =====================================================
+
+    const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
+    document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink; a.target = '_blank'; a.rel = 'noopener'; });
+
+    const img = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
+    const best = [
+      { name: 'كفتة مشوية (ربع كيلو)', desc: 'مع عيش وطحينة وسلطة', price: 185, img: img('photo-1529692236671-f1f6cf9683ba') },
+      { name: 'نص فرخة مشوية', desc: 'متبلة بخلطة البيت', price: 160, img: img('photo-1598515214211-89d3c73ae83b') },
+      { name: 'طرب ضاني', desc: 'مع أرز بالشعرية', price: 220, img: img('photo-1555939594-58d7cb561ad1') },
+      { name: 'مشكل مشويات للعيلة', desc: 'كفتة وطرب وفراخ تكفي 4', price: 650, img: img('photo-1544025162-d76694265947') },
+      { name: 'ساندوتش كفتة', desc: 'عيش بلدي وطحينة', price: 70, img: img('photo-1561651823-34feb02250e4') },
+      { name: 'سلطات مشكلة', desc: 'طحينة، بابا غنوج، خضرا', price: 45, img: img('photo-1512621776951-a57141f2eefd') },
+    ];
+    document.getElementById('bestGrid').innerHTML = best.map(p => `
+      <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition reveal">
+        <div class="h-52 img-fallback"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()"></div>
+        <div class="p-6">
+          <h3 class="font-extrabold text-xl mb-1">${p.name}</h3>
+          <p class="text-coal-800/60 mb-4">${p.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-black text-ember-700">${p.price} ج.م</span>
+            <a href="${waLink}" target="_blank" rel="noopener" class="bg-ember-100 hover:bg-ember-600 hover:text-white text-ember-900 font-bold px-4 py-2 rounded-full transition">اطلب</a>
+          </div>
+        </div>
+      </article>`).join('');
+
+    const menu = {
+      grills: [['كفتة (ربع كيلو)', 185], ['طرب (ربع كيلو)', 220], ['ريش ضاني (ربع كيلو)', 290], ['نص فرخة مشوية', 160], ['فرخة كاملة', 300], ['شيش طاووق', 170]],
+      sandwiches: [['ساندوتش كفتة', 70], ['ساندوتش شيش طاووق', 65], ['ساندوتش سجق', 55], ['ساندوتش طرب', 80]],
+      drinks: [['عصير مانجو', 40], ['عصير قصب', 20], ['ليمون نعناع', 35], ['مياه معدنية', 10], ['مشروب غازي', 20]],
+    };
+    const list = document.getElementById('menuList');
+    const renderMenu = tab => {
+      list.innerHTML = menu[tab].map(([n, p]) =>
+        `<li class="flex justify-between items-center py-4 text-lg"><span class="font-semibold">${n}</span><span class="font-black text-ember-700">${p} ج.م</span></li>`).join('');
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(btn.dataset.tab);
+    }));
+    renderMenu('grills');
+
+    // reveal on scroll
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
